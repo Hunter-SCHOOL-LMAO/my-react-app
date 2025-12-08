@@ -14,9 +14,20 @@
 
 /* Header */
 .header {
-  text-align: center;
   margin-bottom: 3rem;
   animation: fadeInDown 0.8s ease-out;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-title {
+  text-align: left;
 }
 
 .header h1 {
@@ -35,6 +46,44 @@
   color: #888;
   margin-top: 0.5rem;
   font-weight: 300;
+}
+
+/* User Info & Sign Out */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+}
+
+.user-email {
+  color: #a0a0b0;
+  font-size: 0.9rem;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sign-out-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #ee5a5a 100%);
+  color: white;
+  border: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.sign-out-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
 }
 
 /* Stats Cards */
@@ -290,8 +339,26 @@
     padding: 1rem;
   }
 
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-title {
+    text-align: center;
+  }
+
   .header h1 {
     font-size: 2rem;
+  }
+
+  .user-info {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .user-email {
+    max-width: 150px;
   }
 
   .stats-container {

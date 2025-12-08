@@ -1,0 +1,324 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: rgba(30, 30, 45, 0.95);
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5),
+              0 0 100px rgba(100, 100, 255, 0.1);
+  max-width: 420px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.login-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 20px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.login-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.5px;
+}
+
+.login-subtitle {
+  color: #a0a0b0;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* FirebaseUI Customization */
+.firebaseui-container {
+  background: transparent !important;
+  margin: 0;
+  max-width: 100% !important;
+}
+
+.firebaseui-card-content {
+  padding: 0 !important;
+}
+
+.firebaseui-card-header {
+  display: none;
+}
+
+.firebaseui-card-actions {
+  padding: 0 !important;
+}
+
+.firebaseui-form-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* Email input styling */
+.firebaseui-textfield {
+  margin-bottom: 20px !important;
+}
+
+.firebaseui-label {
+  color: #a0a0b0 !important;
+  font-size: 0.9rem !important;
+}
+
+.firebaseui-input {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 15px !important;
+  color: #fff !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.firebaseui-input:focus {
+  border-color: #4ECDC4 !important;
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.2) !important;
+  outline: none !important;
+}
+
+.firebaseui-input-floating-button {
+  background: transparent !important;
+}
+
+/* Primary button */
+.mdl-button--raised.mdl-button--colored,
+.firebaseui-idp-button {
+  background: linear-gradient(135deg, #4ECDC4 0%, #45B7D1 100%) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 14px 32px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: none !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3) !important;
+  width: 100% !important;
+  margin: 10px 0 !important;
+}
+
+.mdl-button--raised.mdl-button--colored:hover,
+.firebaseui-idp-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4) !important;
+}
+
+.firebaseui-idp-text {
+  font-size: 0.95rem !important;
+}
+
+/* Text buttons */
+.mdl-button--primary {
+  color: #4ECDC4 !important;
+}
+
+/* Error messages */
+.firebaseui-error {
+  color: #FF6B6B !important;
+  font-size: 0.85rem !important;
+}
+
+/* Info bar */
+.firebaseui-info-bar {
+  background: rgba(78, 205, 196, 0.1) !important;
+  border: 1px solid rgba(78, 205, 196, 0.3) !important;
+  border-radius: 10px !important;
+  color: #4ECDC4 !important;
+}
+
+/* Busy indicator */
+.firebaseui-busy-indicator {
+  background: rgba(78, 205, 196, 0.2) !important;
+}
+
+/* Custom Auth Form Styles */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #a0a0b0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-group input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #4ECDC4;
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.form-group input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-button {
+  background: linear-gradient(135deg, #4ECDC4 0%, #45B7D1 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+  margin-top: 10px;
+}
+
+.auth-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.auth-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-error {
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #FF6B6B;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.auth-switch p {
+  color: #a0a0b0;
+  font-size: 0.9rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.switch-button {
+  background: transparent;
+  border: none;
+  color: #4ECDC4;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.switch-button:hover:not(:disabled) {
+  color: #45B7D1;
+  text-decoration: underline;
+}
+
+.switch-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.login-footer p {
+  color: #666;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 40px 25px;
+  }
+  
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .login-icon {
+    font-size: 48px;
+  }
+}
+
+/* MDL overrides for dark theme */
+.mdl-textfield__label {
+  color: #a0a0b0 !important;
+}
+
+.mdl-textfield__label:after {
+  background-color: #4ECDC4 !important;
+}
+
+.mdl-textfield--floating-label.is-focused .mdl-textfield__label,
+.mdl-textfield--floating-label.is-dirty .mdl-textfield__label {
+  color: #4ECDC4 !important;
+}
+
+.mdl-progress > .progressbar {
+  background-color: #4ECDC4 !important;
+}
+
+.mdl-progress > .bufferbar {
+  background: rgba(78, 205, 196, 0.3) !important;
+}
+

@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { onAuthStateChanged, signOut } from 'firebase/auth'
+import { auth } from './firebase'
 import {
   BarChart,
   Bar,
@@ -9,6 +11,7 @@ import {
   ResponsiveContainer,
   Cell
 } from 'recharts'
+import Login from './components/Login'
 import './App.css'
 
 // Helper function to get ISO week number
@@ -32,12 +35,36 @@ function getWeekStart(year, week) {
 }
 
 function App() {
+  const [user, setUser] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
   const [weeklyData, setWeeklyData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [totalOutages, setTotalOutages] = useState(0)
 
+  // Listen for auth state changes
   useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser)
+      setAuthLoading(false)
+    })
+
+    return () => unsubscribe()
+  }, [])
+
+  // Handle sign out
+  const handleSignOut = async () => {
+    try {
+      await signOut(auth)
+    } catch (error) {
+      console.error('Error signing out:', error)
+    }
+  }
+
+  useEffect(() => {
+    // Only fetch data if user is authenticated
+    if (!user) return
+
     const fetchData = async () => {
       try {
         const response = await fetch('/Power_Outages_-_Zipcode.csv')
@@ -112,7 +139,7 @@ function App() {
     }
     
     fetchData()
-  }, [])
+  }, [user])
 
   // Custom colors for bars
   const getBarColor = (index, total) => {
@@ -126,7 +153,6 @@ function App() {
 
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
-      const dataItem = weeklyData.find(d => d.week === label)
       return (
         <div className="custom-tooltip">
           <p className="tooltip-label">{label}</p>
@@ -138,6 +164,23 @@ function App() {
       )
     }
     return null
+  }
+
+  // Show loading state while checking auth
+  if (authLoading) {
+    return (
+      <div className="app-container">
+        <div className="loading">
+          <div className="loading-spinner"></div>
+          <p>Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Show login page if not authenticated
+  if (!user) {
+    return <Login />
   }
 
   if (loading) {
@@ -164,8 +207,18 @@ function App() {
   return (
     <div className="app-container">
       <header className="header">
-        <h1>⚡ Power Outages Dashboard</h1>
-        <p className="subtitle">Weekly outage frequency analysis</p>
+        <div className="header-content">
+          <div className="header-title">
+            <h1>⚡ Power Outages Dashboard</h1>
+            <p className="subtitle">Weekly outage frequency analysis</p>
+          </div>
+          <div className="user-info">
+            <span className="user-email">{user.displayName || user.email}</span>
+            <button className="sign-out-btn" onClick={handleSignOut}>
+              Sign Out
+            </button>
+          </div>
+        </div>
       </header>
 
       <div className="stats-container">
